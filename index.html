@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2e7d32" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="/LearnRural/icons/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>LearnRural</title>
+</head>
+<body>
+  <header class="app-header minimal">
+    <div class="brand">
+      <img src="icons/logo.png" alt="LearnRural logo" class="logo" />
+      <h1>LearnRural</h1>
+    </div>
+    <div class="lang-wrap">
+      <label for="lang-select" class="sr-only">Language</label>
+      <select id="lang-select" aria-label="Select language">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="toolbar minimal">
+    <button id="btn-sync" title="Sync when online">Sync</button>
+    <button id="btn-install" hidden>Install App</button>
+  </section>
+
+  <main id="app">
+    <!-- Home View -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="hero card">
+        <img src="icons/logo.png" alt="LearnRural logo" class="logo hero-logo" />
+        <h2>Accessible learning for rural students</h2>
+        <p class="sub">Curriculum-aligned micro-lessons, simple quizzes, mentorship, and live class reminders. Works offline.</p>
+        <div class="cta-grid">
+          <button id="cta-lessons" class="cta">Start Lessons</button>
+          <button id="cta-quiz" class="cta">Quick Quiz</button>
+          <button id="cta-mentor" class="cta">Ask Mentor</button>
+          <button id="cta-live" class="cta">Live Class</button>
+        </div>
+        <ul class="bullets">
+          <li>Low bandwidth. Offline-first.</li>
+          <li>Audio support for low literacy.</li>
+          <li>Multilingual: EN / HI / TE.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Lessons View -->
+    <section id="view-lessons" class="view" aria-label="Lessons">
+      <h2 id="lessons-title">Micro-lessons</h2>
+      <div id="lessons-list" class="card-list" role="list"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="view-quiz" class="view" aria-label="Quiz">
+      <h2 id="quiz-title">Interactive Quiz</h2>
+      <div id="quiz-container" class="card"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Mentorship View -->
+    <section id="view-mentor" class="view" aria-label="Mentorship">
+      <h2>Mentorship</h2>
+      <form id="mentor-form" class="card" autocomplete="on">
+        <label>Name<input type="text" id="m-name" required /></label>
+        <label>Region<input type="text" id="m-region" /></label>
+        <label>Question<textarea id="m-question" rows="3" required></textarea></label>
+        <button type="submit">Send</button>
+        <p class="hint">Works offline. We will sync when connected.</p>
+      </form>
+      <ul id="mentor-outbox" class="card-list"></ul>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+
+    <!-- Schedule View -->
+    <section id="view-schedule" class="view" aria-label="Live Class">
+      <h2>Live Class Schedule</h2>
+      <div class="card">
+        <label>Next monthly session date<input type="date" id="live-date" /></label>
+        <label>Time<input type="time" id="live-time" /></label>
+        <label>Meeting link<input type="url" id="live-link" placeholder="https://..." /></label>
+        <button id="save-live">Save & Notify</button>
+        <p class="hint">We'll remind you on the day. Works offline.</p>
+      </div>
+      <div id="live-summary" class="card"></div>
+      <div class="backbar"><button class="back-home">⟵ Home</button></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Accessible, low-bandwidth learning. Offline-first.</small>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
